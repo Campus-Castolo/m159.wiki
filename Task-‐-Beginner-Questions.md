@@ -5,7 +5,7 @@
 ---
 
 <details>
-<summary> ### Questions </summary>
+<summary> <h3> Questions</h3> </summary>
 <br>
 
 
