@@ -8,6 +8,7 @@
 <summary> <h3> Questions</h3> </summary>
 <br>
 
+
 **From a technical perspective, a directory service is nothing more than:**
 
 1. **Name 4 core functions of a Directory Service:**
