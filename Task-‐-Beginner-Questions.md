@@ -5,7 +5,7 @@
 ---
 
 <details>
-
+<br>
 
 
 Aus technischer Sicht ist ein Verzeichnisdienst nichts anderes als
