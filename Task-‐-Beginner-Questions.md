@@ -8,54 +8,39 @@
 <summary> <h3> Questions</h3> </summary>
 <br>
 
+**From a technical perspective, a directory service is nothing more than:**
 
-Aus technischer Sicht ist ein Verzeichnisdienst nichts anderes als
+1. **Name 4 core functions of a Directory Service:**
 
+2. **Name 5 objects (resources) that can occur in a directory:**
 
-Nennen Sie 4 Kernaufgaben eines «Directory Services»
+3. **Name 5 characteristics of a Directory Service:**
 
+4. **Relationship between object, attribute, and value. Tick the correct answers:**
+   - User attributes are properties of computers
+   - User attributes have a name and a value
+   - The user password attribute, consisting of a name and value, is a user attribute
+   - The first name is a user attribute
+   - Printer objects have no attributes
 
-Nennen Sie 5 Objekte (Ressourcen), welche in einem Directory vorkommen können
+5. **What is an object class?**
 
+6. **Name two disadvantages of a Directory Service:**
 
-Nennen Sie 5 Merkmale eines «Directory Services»
+7. **Describe an IT situation that requires a Directory Service:**
 
+8. **Describe an IT situation that does not require a Directory Service:**
 
-Zusammenhang zwischen Objekt, Attribut und Wert
-Kreuzen Sie die korrekten Antworten an:
-·	Benutzerattribute sind Eigenschaften von Computern
-·	Benutzerattribute haben einen Namen und einen Wert
-·	Das Benutzerpasswortattribut bestehend aus Namen und Wert ist ein Benutzerattribut
-·	Der Vorname ist ein Benutzerattribut
-·	Druckerobjekte haben keine Attribute
+9. **Describe what a local administrator is:**
 
+10. **Describe what a domain administrator is:**
 
-Was ist eine Objektklasse?
+11. **What is the role of a domain controller?**
 
+12. **What does the abbreviation DC stand for?**
 
-Nennen Sie zwei Nachteile eines «Directory Services»
+13. **What does the abbreviation OU or OE stand for?**
 
+14. **What does “On-Premises” mean?**
 
-Beschreiben Sie eine IT-Situation, welche einen «Directory Service» verlangt
-
-
-Beschreiben Sie eine IT-Situation, welche keinen «Directory Service» verlangt
-
-
-Beschreiben Sie, was ein lokaler Administrator ist
-
-
-Beschreiben Sie, was ein Domänenadministrator ist
-
-
-Was ist die Aufgaben des Domänenkontroller’s?
-
-
-Wofür steht die Abkürzung DC?
-
-
-Wofür steht die Abkürzung OU bzw. OE?
-
-
-Was bedeutet „On-Premises“?
 </details>
