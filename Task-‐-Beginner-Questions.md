@@ -12,6 +12,12 @@
 
 1. **Name 4 core functions of a Directory Service:**
 
+1. e
+2. 3
+3. r
+4. d
+
+
 2. **Name 5 objects (resources) that can occur in a directory:**
 
 3. **Name 5 characteristics of a Directory Service:**
