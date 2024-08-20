@@ -5,7 +5,6 @@
 ---
 
 <details>
-<summary>
 
 
 
@@ -58,6 +57,4 @@ Wofür steht die Abkürzung OU bzw. OE?
 
 
 Was bedeutet „On-Premises“?
-
-</summary>
 </details>
