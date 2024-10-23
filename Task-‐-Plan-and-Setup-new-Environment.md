@@ -1,2 +1,0 @@
-# Planning method
-I'll be using the sprint method, this has the advantage of being flexible and agile, where as traditional waterfall planning can spot way too much complexity making a simple task feel daunting and insurmountable to overcome. This is why I wont be planning as much and will only lay out a basic plan. Everything else will come after.
