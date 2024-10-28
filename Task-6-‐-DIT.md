@@ -8,7 +8,7 @@
 ![image](https://github.com/user-attachments/assets/a28a8359-d24e-4f04-91cf-c5ecafeb5b81)
 
 ## DIT in AD
-![image](https://github.com/user-attachments/assets/d8026784-1950-4076-86ae-4e6572b46804)
+![image](https://github.com/user-attachments/assets/133dfb6e-f8ab-4105-a922-d4b1ddc22ae7)
 
 ---
 
