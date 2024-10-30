@@ -21,7 +21,7 @@
 
    ```powershell
    New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.60.20 -PrefixLength 24 -DefaultGateway 192.168.60.1
-   Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.60.20, 192.168.60.30
+   Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses ("192.168.50.20", "192.168.50.30")
    ```
 
 ## Install AD DS Role
