@@ -24,53 +24,30 @@
    Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.60.20, 192.168.60.30
    ```
 
-# Control
-
-Here’s the full set of commands to configure and promote DC3 as a domain controller in your domain `sv.swvt`, assuming:
-
-
-
-
-
-
-2. **Rename Server** (if needed):
-
-
-3. **Join Domain**:
-
-   ```powershell
-   Add-Computer -DomainName "sv.swvt" -Credential sv\administrator
-   Restart-Computer
-   ```
-
-4. **Install AD DS Role**:
+## Install AD DS Role
 
    ```powershell
    Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
    ```
 
-5. **Promote DC3 to Domain Controller**:
+## Promote DC3 to Domain Controller
 
    ```powershell
    Install-ADDSDomainController -DomainName "sv.swvt" -InstallDNS -Credential (Get-Credential)
    ```
 
-   After running this command, you’ll be prompted to enter credentials for an account with domain admin rights.
-
-6. **Check Domain Controller Replication**:
-
-   After the installation, use this command to verify replication:
+## Check Domain Controller Replication
 
    ```powershell
-   Get-ADReplicationPartnerMetadata -Target DC3
+   Get-ADReplicationPartnerMetadata -Target PROD-LOC2-D3
    ```
 
-7. **Run DC Diagnostics**:
-
-   This command helps ensure the new DC is functioning properly:
+## Run AD-DS Diagnostic
 
    ```powershell
    dcdiag /v
    ```
 
-These commands will set up DC3 with the given network settings, join it to the domain, install AD DS, and promote it as a core domain controller.
+# Control
+
+
