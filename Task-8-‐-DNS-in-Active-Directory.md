@@ -1,13 +1,13 @@
 # [Transfer new 'non-AD integrated' forward zone](https://gitlab.com/ch-tbz-it/Stud/m159/-/blob/main/03_Auftr%C3%A4ge/Auftr%C3%A4ge/08_DNS_in_ActiveDirectory.md#aufgabe-8---dns-in-active-directory-1-punkt)
 
-## Creation forward zone DC1
-Creation of a forward zone which isn't integrated in the Active Directory with the name "lab.sv.swvt"
+## Creation of Forward Zone on DC1
+Create a new forward zone on DC1 with the name "lab.sv.swvt" that is not integrated into Active Directory.
 
 ## Add DC2 to Nameserver
-Add DC2 to the nameserver of said new forward zone and allow it with 
+Add DC2 to the nameservers of this new forward zone and allow all nameservers to perform a zone transfer.
 
-1. Erstellen Sie auf dem DC1 eine neue Forward-Zone mit dem Namen «lab.tbz», welche nicht in Active Directory integriert ist.
-2. Fügen Sie den DC2 zu den Nameservern dieser neuen Zone hinzu und erlauben Sie sämtlichen Nameservern eine Zonenübertragung.
-3. Erstellen Sie auf dem DNS des DC2 eine sekundäre Zone von «lab.tbz»
-4. Erstellen Sie einen Printscreen von der sekundären Zone auf dem DC2 und speichern Sie diesen Printscreen im Portfolio ab.
+## Create Secondary Zone on DC2
+On DC2's DNS, create a secondary zone for "lab.sv.swvt"
 
+## Screenshot of Secondary Zone on DC2
+Take a screenshot of the secondary zone on DC2 and save this screenshot in the portfolio.
