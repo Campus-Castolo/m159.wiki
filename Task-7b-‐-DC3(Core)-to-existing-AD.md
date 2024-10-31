@@ -48,6 +48,9 @@
    dcdiag /v
    ```
 
+## (Alternatively) Add PROD-LOC2-DC3 to Server Manager
+Add PROD-LOC2-DC3 to Server Manager under "All Servers" to remotely install the AD-DS roles and DNS and promote per remote.
+
 # Control
 
 
