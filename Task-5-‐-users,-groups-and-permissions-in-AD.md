@@ -20,3 +20,11 @@ Those were the given permissions, since the green ones are mandatory we wrote th
     - Promoter (**C:** GL, PR,)
   - Intern (**C:** GL, Intern)
   - Extern (**C:** GL, Extern)
+
+
+## Testcase 1
+Userlogin with Janika Wetter and testing Permissions on DC1
+
+https://github.com/user-attachments/assets/a20ba4f1-6af3-4918-9875-6f31b2708926
+
+
