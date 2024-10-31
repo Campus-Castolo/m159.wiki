@@ -27,4 +27,9 @@ Userlogin with Janika Wetter and testing Permissions on DC1
 
 https://github.com/user-attachments/assets/a20ba4f1-6af3-4918-9875-6f31b2708926
 
+## Testcase 2
+Userlogin with LI Wong and testing Permissions on DC1
+
+https://github.com/user-attachments/assets/1ca86a69-62f2-4af9-8aef-afebe253d08f
+
 
