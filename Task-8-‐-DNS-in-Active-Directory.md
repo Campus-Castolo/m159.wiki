@@ -9,5 +9,10 @@ Add DC2 to the nameservers of this new forward zone and allow all nameservers to
 ## Create Secondary Zone on DC2
 On DC2's DNS, create a secondary zone for "lab.sv.swvt"
 
+
+
+
 ## Screenshot of Secondary Zone on DC2
 Take a screenshot of the secondary zone on DC2 and save this screenshot in the portfolio.
+![image](https://github.com/user-attachments/assets/f1ce15fc-5018-40d9-a071-ef8953fda3ec)
+
