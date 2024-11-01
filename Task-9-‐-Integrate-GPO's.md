@@ -1,7 +1,10 @@
 # Integrate GPOS
 
+## GPOs Netshare
+
+
 <details>
-<summary>Script</summary>
+<summary>Alternative Script for GPO netshare</summary>
 
 ```powershell
 # Import the Group Policy module
@@ -42,3 +45,5 @@ foreach ($GPO in $GPOs) {
 Write-Host "GPOs created and configured successfully."
 ```
 </details>
+
+## 
