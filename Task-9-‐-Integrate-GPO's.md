@@ -1,7 +1,6 @@
 # Integrate GPOS
 
 <details>
-<summary>
 # Import the Group Policy module
 Import-Module GroupPolicy
 
@@ -39,5 +38,4 @@ foreach ($GPO in $GPOs) {
 
 Write-Host "GPOs created and configured successfully."
 
-<summary>
-<details>
+</details>
