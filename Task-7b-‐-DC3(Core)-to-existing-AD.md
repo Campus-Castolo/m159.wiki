@@ -47,10 +47,13 @@
    ```powershell
    dcdiag /v
    ```
+https://github.com/user-attachments/assets/35a5d01f-8d8f-40e2-a8cb-be39e75913b7
+
 
 ## (Alternatively) Add PROD-LOC2-DC3 to Server Manager
 Add PROD-LOC2-DC3 to Server Manager under "All Servers" to remotely install the AD-DS roles and DNS and promote per remote.
 
 # Control
+![image](https://github.com/user-attachments/assets/4a732cc4-1f6a-4960-aace-1766279f2b87)
 
 
