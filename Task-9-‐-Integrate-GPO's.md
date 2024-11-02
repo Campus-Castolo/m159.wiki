@@ -46,6 +46,36 @@ Write-Host "GPOs created and configured successfully."
 ```
 </details>
 
+## GPO's
+Buchhaltung:
+
+![grafik](https://github.com/user-attachments/assets/059f9b05-fea5-4dae-89fa-f25b5751dc0b)
+
+Extern:
+
+![grafik](https://github.com/user-attachments/assets/593627e4-549d-4f09-8e94-4c809337cc40)
+
+Intern:
+
+![grafik](https://github.com/user-attachments/assets/32391f50-a62a-4ea0-8092-e140b9d706a0)
+
+Pool:
+
+![grafik](https://github.com/user-attachments/assets/d48bf0f3-4108-4b7e-8241-528d0b7d13b3)
+
+Sekretariat
+
+![grafik](https://github.com/user-attachments/assets/15bb4551-1442-4aba-b705-93bbc2be7b21)
+
+Promoter
+
+![grafik](https://github.com/user-attachments/assets/bcd33fd9-57a3-419f-91bb-3d8774728881)
+
+
+
+
+
+
 ## GPO Desktop Shortcut
 https://github.com/user-attachments/assets/fcbf101d-e915-4cd4-a7a0-3358074c6523
 
