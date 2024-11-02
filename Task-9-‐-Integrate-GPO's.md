@@ -46,4 +46,35 @@ Write-Host "GPOs created and configured successfully."
 ```
 </details>
 
-## 
+## GPO Desktop Shortcut
+https://github.com/user-attachments/assets/fcbf101d-e915-4cd4-a7a0-3358074c6523
+
+### GPO Association
+![image](https://github.com/user-attachments/assets/861b1037-9336-425d-8030-25b8e24653a2)
+
+### GPO Delegation
+![image](https://github.com/user-attachments/assets/12e6cf02-33f0-4179-ad3c-e56cd5956c30)
+
+### Linking
+![image](https://github.com/user-attachments/assets/30f45ec5-9ebd-4dad-8d9b-63f3237ba806)
+
+## GPO with WMI
+Insert Video
+
+### GPO Delegation
+![image](https://github.com/user-attachments/assets/b1652bbf-b9e8-4734-b096-ff2157875fde)
+![image](https://github.com/user-attachments/assets/61310d11-be08-402f-a3f3-86c6cde370ef)
+
+### GPO Association
+![image](https://github.com/user-attachments/assets/7646b3ae-469f-47ef-92f9-625e74751b7f)
+
+### WMI Filter
+![image](https://github.com/user-attachments/assets/c3f6fb20-76fd-4496-b175-1f03a7987798)
+
+### GPO Txt Settings
+![image](https://github.com/user-attachments/assets/7e29b5b8-65d2-4778-b8cb-30bdee7bb940)
+
+
+
+
+
