@@ -3,6 +3,10 @@
 ## Users and Groups
 This is a Screenshot from our M159-Prtfolio where we planned the users and their according Groups.
 
+![grafik](https://github.com/user-attachments/assets/ea90696f-0813-4d8c-8e8c-957010b74f69)
+![grafik](https://github.com/user-attachments/assets/42700c79-ec06-44e0-90af-a6caab67ccf6)
+
+
 Those are the Users and Groups in the AD that had been added individually to the structure.
 ![image](https://github.com/user-attachments/assets/52077e30-fda5-4f68-be55-54809bb2bb76)
 
