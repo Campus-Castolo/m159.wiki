@@ -90,7 +90,6 @@ https://github.com/user-attachments/assets/fcbf101d-e915-4cd4-a7a0-3358074c6523
 ![image](https://github.com/user-attachments/assets/30f45ec5-9ebd-4dad-8d9b-63f3237ba806)
 
 ## GPO with WMI
-Insert Video
 
 ### GPO Delegation
 ![image](https://github.com/user-attachments/assets/b1652bbf-b9e8-4734-b096-ff2157875fde)
@@ -103,7 +102,10 @@ Insert Video
 ![image](https://github.com/user-attachments/assets/c3f6fb20-76fd-4496-b175-1f03a7987798)
 
 ### GPO Txt Settings
-![image](https://github.com/user-attachments/assets/7e29b5b8-65d2-4778-b8cb-30bdee7bb940)
+![image](https://github.com/user-attachments/assets/8c0795e9-25f2-4f27-9df5-20e794c654a1)
+
+### Control
+![image](https://github.com/user-attachments/assets/be00c117-8fa6-4739-830c-4f26251a73c7)
 
 
 
