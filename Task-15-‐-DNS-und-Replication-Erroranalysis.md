@@ -1,5 +1,5 @@
 ## 15.1 Replmon
-There is no official version to downlod from microsoft anymore, so this tep will not be done.
+There is no official version to downlod from microsoft anymore, so this step will not be done.
 
 ## 15.2 RepAdmin
 RepAdmin command:
