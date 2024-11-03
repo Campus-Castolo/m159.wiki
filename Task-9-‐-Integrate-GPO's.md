@@ -48,32 +48,17 @@ Write-Host "GPOs created and configured successfully."
 
 ## GPO's
 
-Pool, applied to Group: Pool:
+All GPO's in their corresponding Directory
 
-![grafik](https://github.com/user-attachments/assets/d48bf0f3-4108-4b7e-8241-528d0b7d13b3)
+![grafik](https://github.com/user-attachments/assets/4472f4b0-4d97-4b03-ac49-463ad8aa370c)
 
-Intern, applied to Group: Intern:
+GPO's Working with User from "Promoters" (except Intern/Extern):
 
-![grafik](https://github.com/user-attachments/assets/32391f50-a62a-4ea0-8092-e140b9d706a0)
+![grafik](https://github.com/user-attachments/assets/e9efe718-3288-4286-8e79-bdf317e667a4)
 
-Extern, applied to Group: Extern:
+GPO's Working with User from "Sekretariat" (except Intern/Extern):
 
-![grafik](https://github.com/user-attachments/assets/593627e4-549d-4f09-8e94-4c809337cc40)
-
-Buchhaltung, applied to Group: BU:
-
-![grafik](https://github.com/user-attachments/assets/059f9b05-fea5-4dae-89fa-f25b5751dc0b)
-
-Sekretariat, applied to Group: SK:
-
-![grafik](https://github.com/user-attachments/assets/15bb4551-1442-4aba-b705-93bbc2be7b21)
-
-Promoter, applied to Group: PR:
-
-![grafik](https://github.com/user-attachments/assets/bcd33fd9-57a3-419f-91bb-3d8774728881)
-
-
-
+![grafik](https://github.com/user-attachments/assets/234e3439-2d38-497b-806e-7f42aab7f43a)
 
 
 
