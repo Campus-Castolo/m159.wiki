@@ -23,7 +23,7 @@ dsadd user "insert DN" -samid test -pwd testp@ssw0rd
 
 <details>
 <summary>PWSH-Tool for LDAP-Queries</summary>
-```PWSH
+```Powershell
 # Import the Active Directory module
 Import-Module ActiveDirectory
 
