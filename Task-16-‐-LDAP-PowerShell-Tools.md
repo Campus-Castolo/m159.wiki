@@ -171,8 +171,98 @@ Create the following four Active Directory Objects with the Dsadd Cmdlet:
 * Gruppe
 
 <details>
-<summary>PWSH-Tool DSADD</summary>
+<summary>DSADDS TOOL - DYNAMIC</summary
 
+```Powershell
+# Import Active Directory module
+Import-Module ActiveDirectory
+
+Write-Output "Active Directory Object Creator"
+Write-Output "Select the type of object to create:"
+Write-Output "1 - User"
+Write-Output "2 - Computer"
+Write-Output "3 - Contact"
+Write-Output "4 - Group"
+$objectType = Read-Host "Enter the number corresponding to the object type"
+
+# Function to select an Organizational Unit with Out-GridView
+function Select-OU {
+    $ouList = Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
+    $selectedOU = $ouList | Out-GridView -Title "Select Organizational Unit (OU)" -PassThru
+    return $selectedOU.DistinguishedName
+}
+
+switch ($objectType) {
+    '1' {
+        # User
+        $username = Read-Host "Enter Username (sAMAccountName)"
+        $password = Read-Host "Enter Password" -AsSecureString
+        $fullname = Read-Host "Enter Full Name (CN)"
+        $ou = Select-OU
+        if ($ou) {
+            Write-Output "Creating User $username..."
+            $plainPassword = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($password))
+            dsadd user "cn=$fullname,$ou" -samid $username -pwd $plainPassword -display "$fullname" -disabled no
+            Write-Output "User $username created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    '2' {
+        # Computer
+        $computername = Read-Host "Enter Computer Name (CN)"
+        $ou = Select-OU
+        if ($ou) {
+            Write-Output "Creating Computer $computername..."
+            dsadd computer "cn=$computername,$ou" -disabled no
+            Write-Output "Computer $computername created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    '3' {
+        # Contact
+        $contactname = Read-Host "Enter Contact Name (CN)"
+        $email = Read-Host "Enter Email Address"
+        $telephone = Read-Host "Enter Telephone Number"
+        $title = Read-Host "Enter Job Title"
+        $company = Read-Host "Enter Company"
+        $ou = Select-OU
+        if ($ou) {
+            Write-Output "Creating Contact $contactname..."
+            dsadd contact "cn=$contactname,$ou" -email $email -tel $telephone -title $title -company $company
+            Write-Output "Contact $contactname created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    '4' {
+        # Group
+        $groupname = Read-Host "Enter Group Name (CN)"
+        $scope = Read-Host "Enter Group Scope (l - local, g - global, u - universal)"
+        $ou = Select-OU
+        if ($ou) {
+            Write-Output "Creating Group $groupname..."
+            dsadd group "cn=$groupname,$ou" -scope $scope
+            Write-Output "Group $groupname created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    default {
+        Write-Output "Invalid selection. Please run the script again and select a valid option."
+    }
+}
+
+Write-Output "Active Directory Object Creation Completed."
+```
+
+</details>
+
+<details>
+<summary>PWSH-Tool AD</summary>
+
+```Powershell
 # Import the Active Directory module
 Import-Module ActiveDirectory
 
@@ -408,6 +498,7 @@ do {
     
     Read-Host "Press Enter to continue"
 } while ($true)
+```
 
 </details>
 
