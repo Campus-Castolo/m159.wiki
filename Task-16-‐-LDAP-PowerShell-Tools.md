@@ -726,11 +726,15 @@ These LDAP Queries will output the users and computers of the `entire` Domain
 dsquery * "DC=sv,DC=swvt" -filter "(&(objectCategory=person)(objectClass=user))" | dsget user -dn
 ```
 
+![image](https://github.com/user-attachments/assets/cc15687c-bbe7-4b3b-b452-cf0a1cb35c72)
+
+
 ### LDAP Query - All computers in OU's
 
 ```powershell
 dsquery * "DC=sv,DC=swvt" -filter "(&(objectCategory=computer))" | dsget computer -dn
 ```
+![image](https://github.com/user-attachments/assets/8cdb9e43-4e85-4392-a956-4d5c61250a00)
 
 ## DSMOD
 
