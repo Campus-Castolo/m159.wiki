@@ -170,6 +170,247 @@ Create the following four Active Directory Objects with the Dsadd Cmdlet:
 * Kontakt
 * Gruppe
 
+<details>
+<summary>PWSH-Tool DSADD</summary>
+
+# Import the Active Directory module
+Import-Module ActiveDirectory
+
+function Show-Menu {
+    Clear-Host
+    Write-Host "Active Directory Management Tool" -ForegroundColor Cyan
+    Write-Host "1: Create User"
+    Write-Host "2: Move User"
+    Write-Host "3: Delete User"
+    Write-Host "4: Create Computer"
+    Write-Host "5: Move Computer"
+    Write-Host "6: Delete Computer"
+    Write-Host "7: Create Contact"
+    Write-Host "8: Delete Contact"
+    Write-Host "9: Create Group"
+    Write-Host "10: Delete Group"
+    Write-Host "11: Exit"
+}
+
+function Get-OU {
+    Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
+}
+
+function Get-Users {
+    Get-ADUser -Filter * | Select-Object Name, DistinguishedName
+}
+
+function Get-Computers {
+    Get-ADComputer -Filter * | Select-Object Name, DistinguishedName
+}
+
+function Get-Contacts {
+    Get-ADObject -Filter { ObjectClass -eq "contact" } | Select-Object Name, DistinguishedName
+}
+
+function Get-Groups {
+    Get-ADGroup -Filter * | Select-Object Name, DistinguishedName
+}
+
+function Create-User {
+    $userName = Read-Host "Enter the username (sAMAccountName)"
+    $firstName = Read-Host "Enter the first name"
+    $lastName = Read-Host "Enter the last name"
+    $ou = Get-OU | Out-GridView -Title "Select OU" -PassThru
+    
+    $password = Read-Host "Enter the password" -AsSecureString
+    
+    if ($ou) {
+        try {
+            New-ADUser -Name "$firstName $lastName" `
+                       -SamAccountName $userName `
+                       -UserPrincipalName "$userName@yourdomain.com" `
+                       -Path $ou.DistinguishedName `
+                       -GivenName $firstName `
+                       -Surname $lastName `
+                       -AccountPassword $password `
+                       -Enabled $true
+            
+            Write-Host "User $userName created successfully in $($ou.Name)."
+        } catch {
+            Write-Host "Error creating user: $_"
+        }
+    } else {
+        Write-Host "OU selection was canceled."
+    }
+}
+
+function Move-User {
+    $users = Get-Users | Out-GridView -Title "Select User to Move" -PassThru
+    $newOU = Get-OU | Out-GridView -Title "Select New OU" -PassThru
+
+    if ($users -and $newOU) {
+        try {
+            Move-ADObject -Identity $users.DistinguishedName -TargetPath $newOU.DistinguishedName
+            Write-Host "User moved to $($newOU.Name) successfully."
+        } catch {
+            Write-Host "Error moving user: $_"
+        }
+    } else {
+        Write-Host "Selection was canceled."
+    }
+}
+
+function Delete-User {
+    $users = Get-Users | Out-GridView -Title "Select User to Delete" -PassThru
+
+    if ($users) {
+        try {
+            Remove-ADUser -Identity $users.DistinguishedName -Confirm:$false
+            Write-Host "User $($users.Name) deleted successfully."
+        } catch {
+            Write-Host "Error deleting user: $_"
+        }
+    } else {
+        Write-Host "User deletion canceled."
+    }
+}
+
+function Create-Computer {
+    $computerName = Read-Host "Enter the computer name"
+    $ou = Get-OU | Out-GridView -Title "Select OU" -PassThru
+
+    if ($ou) {
+        try {
+            New-ADComputer -Name $computerName -Path $ou.DistinguishedName
+            Write-Host "Computer $computerName created successfully in $($ou.Name)."
+        } catch {
+            Write-Host "Error creating computer: $_"
+        }
+    } else {
+        Write-Host "OU selection was canceled."
+    }
+}
+
+function Move-Computer {
+    $computers = Get-Computers | Out-GridView -Title "Select Computer to Move" -PassThru
+    $newOU = Get-OU | Out-GridView -Title "Select New OU" -PassThru
+
+    if ($computers -and $newOU) {
+        try {
+            Move-ADObject -Identity $computers.DistinguishedName -TargetPath $newOU.DistinguishedName
+            Write-Host "Computer moved to $($newOU.Name) successfully."
+        } catch {
+            Write-Host "Error moving computer: $_"
+        }
+    } else {
+        Write-Host "Selection was canceled."
+    }
+}
+
+function Delete-Computer {
+    $computers = Get-Computers | Out-GridView -Title "Select Computer to Delete" -PassThru
+
+    if ($computers) {
+        try {
+            Remove-ADComputer -Identity $computers.DistinguishedName -Confirm:$false
+            Write-Host "Computer $($computers.Name) deleted successfully."
+        } catch {
+            Write-Host "Error deleting computer: $_"
+        }
+    } else {
+        Write-Host "Computer deletion canceled."
+    }
+}
+
+function Create-Contact {
+    $contactName = Read-Host "Enter the contact name"
+    $firstName = Read-Host "Enter the first name"
+    $lastName = Read-Host "Enter the last name"
+    $ou = Get-OU | Out-GridView -Title "Select OU" -PassThru
+
+    if ($ou) {
+        try {
+            New-ADObject -Name $contactName `
+                         -Type Contact `
+                         -Path $ou.DistinguishedName `
+                         -OtherAttributes @{'givenName'=$firstName; 'sn'=$lastName}
+            
+            Write-Host "Contact $contactName created successfully in $($ou.Name)."
+        } catch {
+            Write-Host "Error creating contact: $_"
+        }
+    } else {
+        Write-Host "OU selection was canceled."
+    }
+}
+
+function Delete-Contact {
+    $contacts = Get-Contacts | Out-GridView -Title "Select Contact to Delete" -PassThru
+
+    if ($contacts) {
+        try {
+            Remove-ADObject -Identity $contacts.DistinguishedName -Confirm:$false
+            Write-Host "Contact $($contacts.Name) deleted successfully."
+        } catch {
+            Write-Host "Error deleting contact: $_"
+        }
+    } else {
+        Write-Host "Contact deletion canceled."
+    }
+}
+
+function Create-Group {
+    $groupName = Read-Host "Enter the group name"
+    $ou = Get-OU | Out-GridView -Title "Select OU" -PassThru
+
+    if ($ou) {
+        try {
+            New-ADGroup -Name $groupName -Path $ou.DistinguishedName -GroupScope Global
+            Write-Host "Group $groupName created successfully in $($ou.Name)."
+        } catch {
+            Write-Host "Error creating group: $_"
+        }
+    } else {
+        Write-Host "OU selection was canceled."
+    }
+}
+
+function Delete-Group {
+    $groups = Get-Groups | Out-GridView -Title "Select Group to Delete" -PassThru
+
+    if ($groups) {
+        try {
+            Remove-ADGroup -Identity $groups.DistinguishedName -Confirm:$false
+            Write-Host "Group $($groups.Name) deleted successfully."
+        } catch {
+            Write-Host "Error deleting group: $_"
+        }
+    } else {
+        Write-Host "Group deletion canceled."
+    }
+}
+
+# Main loop
+do {
+    Show-Menu
+    $choice = Read-Host "Select an option"
+
+    switch ($choice) {
+        1 { Create-User }
+        2 { Move-User }
+        3 { Delete-User }
+        4 { Create-Computer }
+        5 { Move-Computer }
+        6 { Delete-Computer }
+        7 { Create-Contact }
+        8 { Delete-Contact }
+        9 { Create-Group }
+        10 { Delete-Group }
+        11 { Write-Host "Exiting..."; exit }
+        default { Write-Host "Invalid option. Please try again." }
+    }
+    
+    Read-Host "Press Enter to continue"
+} while ($true)
+
+</details>
+
 ## LDAP Queries
 
 ### LDAP Query - All users in OU's
