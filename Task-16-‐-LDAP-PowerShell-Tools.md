@@ -744,6 +744,23 @@ dsquery * "DC=sv,DC=swvt" -filter "(&(objectCategory=computer))" | dsget compute
 dsmove "CN=Jane Doe,OU=User,DC=sv,DC=swvt" -newparent "OU=Global,DC=sv,DC=swvt"
 ```
 
+## DSMOVE
+
+### DSMOVE - Move Object
+
+```powershell
+dsmove "CN=JD,OU=Benutzer,DC=sv,DC=swvt" -newparent "OU=Global,DC=sv,DC=swvt"
+```
+
+## DSRM
+
+### DSRM - Remove Object
+
+```powershell
+dsrm "CN=Jane Doe,OU=User,DC=sv,DC=swvt"
+```
+
+
 ## Powershell Script
 
 ### Own PowerShell Script
