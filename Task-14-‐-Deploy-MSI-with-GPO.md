@@ -14,6 +14,6 @@
 
 
 ## Control
-result of `gpresult`
+result of `gpresult` because EvenViewer SnapIn Crashes all the time
 ![image](https://github.com/user-attachments/assets/fbfd244e-50da-4206-8f6d-7a0460c719d7)
 
