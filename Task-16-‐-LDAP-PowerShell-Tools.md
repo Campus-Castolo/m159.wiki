@@ -739,3 +739,235 @@ dsquery * "DC=sv,DC=swvt" -filter "(&(objectCategory=computer))" | dsget compute
 ## DSMOD
 
 ### DSMOD - Add User to Group
+
+```powershell
+dsmove "CN=Jane Doe,OU=User,DC=sv,DC=swvt" -newparent "OU=Global,DC=sv,DC=swvt"
+```
+
+## Powershell Script
+
+### Own PowerShell Script
+
+<details>
+<summary></summary>
+
+```powershell
+# Import Active Directory module
+Import-Module ActiveDirectory
+
+function Select-ADComputer {
+    $computers = Get-ADComputer -Filter * -Property IPv4Address | Select-Object Name, IPv4Address
+    $selectedComputer = $computers | Out-GridView -Title "Select a Computer or Server" -PassThru
+    if ($selectedComputer) {
+        return $selectedComputer.IPv4Address
+    } else {
+        return Read-Host "Enter FQDN or IP address"
+    }
+}
+
+function Open-RemotePSSession {
+    $target = Select-ADComputer
+    try {
+        $session = New-PSSession -ComputerName $target -ErrorAction Stop
+        Write-Host "Successfully connected to $target"
+        Enter-PSSession -Session $session
+    } catch {
+        Write-Host "Failed to establish a session with $target"
+    }
+}
+
+function Invoke-GPUpdate {
+    $target = Select-ADComputer
+    try {
+        Invoke-Command -ComputerName $target -ScriptBlock { gpupdate /force } -ErrorAction Stop
+        Write-Host "GPUpdate /force successfully executed on $target"
+    } catch {
+        Write-Host "Failed to execute GPUpdate /force on $target"
+    }
+}
+
+function Invoke-GPResult {
+    $target = Select-ADComputer
+    try {
+        Invoke-Command -ComputerName $target -ScriptBlock { gpresult /r } -ErrorAction Stop
+    } catch {
+        Write-Host "Failed to retrieve GPResult on $target"
+    }
+}
+
+function Select-OU {
+    $ou = Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName | Out-GridView -Title "Select an Organizational Unit" -PassThru
+    return $ou.DistinguishedName
+}
+
+function Manage-User {
+    param ($action)
+    switch ($action) {
+        "Create" {
+            $username = Read-Host "Enter username"
+            $password = Read-Host -AsSecureString "Enter password"
+            $ou = Select-OU
+            New-ADUser -Name $username -SamAccountName $username -AccountPassword $password -Path $ou -Enabled $true
+        }
+        "Delete" {
+            $username = Read-Host "Enter username to delete"
+            Remove-ADUser -Identity $username
+        }
+        "Move" {
+            $username = Read-Host "Enter username to move"
+            $ou = Select-OU
+            Move-ADObject -Identity (Get-ADUser -Identity $username).DistinguishedName -TargetPath $ou
+        }
+        "ResetPassword" {
+            $username = Read-Host "Enter username to reset password"
+            $password = Read-Host -AsSecureString "Enter new password"
+            Set-ADAccountPassword -Identity $username -NewPassword $password
+        }
+        "Update" {
+            $username = Read-Host "Enter username to update"
+            Set-ADUser -Identity $username -Title (Read-Host "Enter new title")
+        }
+    }
+}
+
+function Manage-Group {
+    param ($action)
+    switch ($action) {
+        "Create" {
+            $groupname = Read-Host "Enter group name"
+            $ou = Select-OU
+            New-ADGroup -Name $groupname -GroupScope Global -Path $ou
+        }
+        "Delete" {
+            $groupname = Read-Host "Enter group name to delete"
+            Remove-ADGroup -Identity $groupname
+        }
+        "Move" {
+            $groupname = Read-Host "Enter group name to move"
+            $ou = Select-OU
+            Move-ADObject -Identity (Get-ADGroup -Identity $groupname).DistinguishedName -TargetPath $ou
+        }
+    }
+}
+
+function Manage-OU {
+    param ($action)
+    switch ($action) {
+        "Create" {
+            $ouname = Read-Host "Enter new OU name"
+            $parentOU = Select-OU
+            New-ADOrganizationalUnit -Name $ouname -Path $parentOU
+        }
+        "Delete" {
+            $ou = Select-OU
+            Remove-ADOrganizationalUnit -Identity $ou
+        }
+    }
+}
+
+function Manage-Computer {
+    param ($action)
+    switch ($action) {
+        "Create" {
+            $computername = Read-Host "Enter computer name"
+            $ou = Select-OU
+            New-ADComputer -Name $computername -Path $ou
+        }
+        "Delete" {
+            $computername = Read-Host "Enter computer name to delete"
+            Remove-ADComputer -Identity $computername
+        }
+        "Move" {
+            $computername = Read-Host "Enter computer name to move"
+            $ou = Select-OU
+            Move-ADObject -Identity (Get-ADComputer -Identity $computername).DistinguishedName -TargetPath $ou
+        }
+    }
+}
+
+function Manage-Contact {
+    param ($action)
+    switch ($action) {
+        "Create" {
+            $contactname = Read-Host "Enter contact name"
+            $ou = Select-OU
+            New-ADObject -Name $contactname -Type Contact -Path $ou
+        }
+        "Delete" {
+            $contactname = Read-Host "Enter contact name to delete"
+            Remove-ADObject -Identity (Get-ADObject -Filter {Name -eq $contactname -and ObjectClass -eq 'contact'}).DistinguishedName
+        }
+        "Move" {
+            $contactname = Read-Host "Enter contact name to move"
+            $ou = Select-OU
+            Move-ADObject -Identity (Get-ADObject -Filter {Name -eq $contactname -and ObjectClass -eq 'contact'}).DistinguishedName -TargetPath $ou
+        }
+    }
+}
+
+function Manage-Site {
+    param ($action)
+    switch ($action) {
+        "Create" {
+            $sitename = Read-Host "Enter new site name"
+            New-ADReplicationSite -Name $sitename
+        }
+        "AssignServer" {
+            $sitename = Read-Host "Enter site name"
+            $servername = Read-Host "Enter server name"
+            Set-ADReplicationSiteLink -Name $sitename -SitesIncluded $servername
+        }
+        "Delete" {
+            $sitename = Read-Host "Enter site name to delete"
+            Remove-ADReplicationSite -Identity $sitename
+        }
+    }
+}
+
+# Main script
+while ($true) {
+    $action = Read-Host "Select an action: User, Group, OU, Computer, Contact, Site, RemoteSession, GPUpdate, GPResult or Quit"
+    if ($action -eq "Quit") { break }
+
+    switch ($action) {
+        "User" {
+            $userAction = Read-Host "Select User action: Create, Delete, Move, ResetPassword, Update"
+            Manage-User -action $userAction
+        }
+        "Group" {
+            $groupAction = Read-Host "Select Group action: Create, Delete, Move"
+            Manage-Group -action $groupAction
+        }
+        "OU" {
+            $ouAction = Read-Host "Select OU action: Create, Delete"
+            Manage-OU -action $ouAction
+        }
+        "Computer" {
+            $computerAction = Read-Host "Select Computer action: Create, Delete, Move"
+            Manage-Computer -action $computerAction
+        }
+        "Contact" {
+            $contactAction = Read-Host "Select Contact action: Create, Delete, Move"
+            Manage-Contact -action $contactAction
+        }
+        "Site" {
+            $siteAction = Read-Host "Select Site action: Create, AssignServer, Delete"
+            Manage-Site -action $siteAction
+        }
+        "RemoteSession" {
+            Open-RemotePSSession
+        }
+        "GPUpdate" {
+            Invoke-GPUpdate
+        }
+        "GPResult" {
+            Invoke-GPResult
+        }
+        default {
+            Write-Host "Invalid option selected."
+        }
+    }
+}
+```
+
+</details>
