@@ -8,18 +8,47 @@ Get-WindowsCapability -Name RSAT* -Online | Add-WindowsCapability -Online
 ## LDAP Queries
 
 ### DSADD
-* **Purpose:** Adds a new object to active Directory
-* **Example:** Add a new user.
+- **Purpose:** Adds a new object to active Directory
+- **Example:** Add a new user.
 
 ```Powershell
 dsadd user "insert DN" -samid test -pwd testp@ssw0rd
 ```
 
 ### DSQUERY
+- **Purpose**: Query Active Directory for objects.
+- **Example**: Find all users in a specific OU.
+  ```Powershell
+  dsquery user "OU=Users,DC=example,DC=com"
+  ```
+
 ### DSMOD
+- **Purpose**: Modify an existing object in Active Directory.
+- **Example**: Change a user's phone number.
+  ```Powershell
+  dsmod user "CN=John Doe,OU=Users,DC=example,DC=com" -tel 123-456-7890
+  ```
+
 ### DSGET
+- **Purpose**: Display properties of an Active Directory object.
+- **Example**: Get details about a user.
+  ```Powershell
+  dsget user "CN=John Doe,OU=Users,DC=example,DC=com" -dn -samid -email
+  ```
+
 ### DSMOVE
+- **Purpose**: Move an object from one location to another in Active Directory.
+- **Example**: Move a user to a different OU.
+  ```Powershell
+  dsmove "CN=John Doe,OU=Users,DC=example,DC=com" -newparent "OU=Admins,DC=example,DC=com"
+  ```
+
 ### DSRM
+- **Purpose**: Remove an object from Active Directory.
+- **Example**: Delete a user.
+  ```Powershell
+  dsrm "CN=John Doe,OU=Users,DC=example,DC=com"
+  ```
 
 <details>
 <summary>PWSH-Tool for LDAP-Queries</summary>
