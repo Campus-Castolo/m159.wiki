@@ -51,6 +51,221 @@ dsadd user "insert DN" -samid test -pwd testp@ssw0rd
   ```
 
 <details>
+<summary>DS tool - dynamic</summary>
+
+```powershell
+# Import Active Directory module
+Import-Module ActiveDirectory
+
+Write-Output "Active Directory Management Tool"
+Write-Host "1: Create User"
+Write-Host "2: Modify User"
+Write-Host "3: Move User"
+Write-Host "4: Delete User"
+Write-Host "5: Create Computer"
+Write-Host "6: Modify Computer"
+Write-Host "7: Move Computer"
+Write-Host "8: Delete Computer"
+Write-Host "9: Create Contact"
+Write-Host "10: Delete Contact"
+Write-Host "11: Create Group"
+Write-Host "12: Delete Group"
+Write-Host "13: Get User Info"
+Write-Host "14: Exit"
+$choice = Read-Host "Select an option by number"
+
+# Function to select an Organizational Unit with Out-GridView
+function Select-OU {
+    $ouList = Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
+    $selectedOU = $ouList | Out-GridView -Title "Select Organizational Unit (OU)" -PassThru
+    return $selectedOU.DistinguishedName
+}
+
+# Function to select User
+function Select-User {
+    $userList = dsquery user -limit 0 | ForEach-Object { $_ -replace '^CN=', '' }
+    $selectedUser = $userList | Out-GridView -Title "Select User" -PassThru
+    return $selectedUser
+}
+
+# Function to select Computer
+function Select-Computer {
+    $computerList = dsquery computer -limit 0 | ForEach-Object { $_ -replace '^CN=', '' }
+    $selectedComputer = $computerList | Out-GridView -Title "Select Computer" -PassThru
+    return $selectedComputer
+}
+
+# Function to select Group
+function Select-Group {
+    $groupList = dsquery group -limit 0 | ForEach-Object { $_ -replace '^CN=', '' }
+    $selectedGroup = $groupList | Out-GridView -Title "Select Group" -PassThru
+    return $selectedGroup
+}
+
+# Switch to handle each option
+switch ($choice) {
+    '1' {
+        # Create User
+        $username = Read-Host "Enter Username (sAMAccountName)"
+        $password = Read-Host "Enter Password" -AsSecureString
+        $fullname = Read-Host "Enter Full Name (CN)"
+        $ou = Select-OU
+        if ($ou) {
+            $plainPassword = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($password))
+            dsadd user "cn=$fullname,$ou" -samid $username -pwd $plainPassword -display "$fullname" -disabled no
+            Write-Output "User $username created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    '2' {
+        # Modify User
+        $user = Select-User
+        if ($user) {
+            $newDescription = Read-Host "Enter new description"
+            dsmod user $user -desc $newDescription
+            Write-Output "User modified successfully."
+        } else {
+            Write-Host "User selection was canceled."
+        }
+    }
+    '3' {
+        # Move User
+        $user = Select-User
+        $newOU = Select-OU
+        if ($user -and $newOU) {
+            dsmove $user -newparent $newOU
+            Write-Output "User moved to new OU successfully."
+        } else {
+            Write-Host "Operation canceled."
+        }
+    }
+    '4' {
+        # Delete User
+        $user = Select-User
+        if ($user) {
+            dsrm $user -noprompt
+            Write-Output "User deleted successfully."
+        } else {
+            Write-Host "User deletion canceled."
+        }
+    }
+    '5' {
+        # Create Computer
+        $computername = Read-Host "Enter Computer Name (CN)"
+        $ou = Select-OU
+        if ($ou) {
+            dsadd computer "cn=$computername,$ou" -disabled no
+            Write-Output "Computer $computername created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    '6' {
+        # Modify Computer
+        $computer = Select-Computer
+        if ($computer) {
+            $newDescription = Read-Host "Enter new description for the computer"
+            dsmod computer $computer -desc $newDescription
+            Write-Output "Computer modified successfully."
+        } else {
+            Write-Host "Computer selection was canceled."
+        }
+    }
+    '7' {
+        # Move Computer
+        $computer = Select-Computer
+        $newOU = Select-OU
+        if ($computer -and $newOU) {
+            dsmove $computer -newparent $newOU
+            Write-Output "Computer moved to new OU successfully."
+        } else {
+            Write-Host "Operation canceled."
+        }
+    }
+    '8' {
+        # Delete Computer
+        $computer = Select-Computer
+        if ($computer) {
+            dsrm $computer -noprompt
+            Write-Output "Computer deleted successfully."
+        } else {
+            Write-Host "Computer deletion canceled."
+        }
+    }
+    '9' {
+        # Create Contact
+        $contactname = Read-Host "Enter Contact Name (CN)"
+        $email = Read-Host "Enter Email Address"
+        $telephone = Read-Host "Enter Telephone Number"
+        $title = Read-Host "Enter Job Title"
+        $company = Read-Host "Enter Company"
+        $ou = Select-OU
+        if ($ou) {
+            dsadd contact "cn=$contactname,$ou" -email $email -tel $telephone -title $title -company $company
+            Write-Output "Contact $contactname created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    '10' {
+        # Delete Contact
+        $contact = dsquery contact -limit 1 | Out-GridView -Title "Select Contact to Delete" -PassThru
+        if ($contact) {
+            dsrm $contact -noprompt
+            Write-Output "Contact deleted successfully."
+        } else {
+            Write-Host "Contact deletion canceled."
+        }
+    }
+    '11' {
+        # Create Group
+        $groupname = Read-Host "Enter Group Name (CN)"
+        $scope = Read-Host "Enter Group Scope (l - local, g - global, u - universal)"
+        $ou = Select-OU
+        if ($ou) {
+            dsadd group "cn=$groupname,$ou" -scope $scope
+            Write-Output "Group $groupname created successfully in $ou."
+        } else {
+            Write-Host "OU selection was canceled."
+        }
+    }
+    '12' {
+        # Delete Group
+        $group = Select-Group
+        if ($group) {
+            dsrm $group -noprompt
+            Write-Output "Group deleted successfully."
+        } else {
+            Write-Host "Group deletion canceled."
+        }
+    }
+    '13' {
+        # Get User Info
+        $user = Select-User
+        if ($user) {
+            dsget user $user
+        } else {
+            Write-Host "User information retrieval canceled."
+        }
+    }
+    '14' {
+        # Exit
+        Write-Host "Exiting..."
+        exit
+    }
+    default {
+        Write-Host "Invalid option. Please try again."
+    }
+}
+
+Write-Output "Active Directory Management Operation Completed."
+
+```
+
+</details>
+
+<details>
 <summary>PWSH-Tool for LDAP-Queries</summary>
 
 ```Powershell
