@@ -70,3 +70,5 @@ Amount of Logs after restart with increased events:
 
 ![grafik](https://github.com/user-attachments/assets/4692ebb9-3f2f-409d-9870-368ae81767b0)
 
+Difference: 117 - 17 = 100 Events more
+
